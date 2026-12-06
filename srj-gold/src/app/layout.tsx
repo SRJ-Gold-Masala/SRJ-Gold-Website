@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "@/styles/globals.css";
 import { Providers } from "./providers";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
-const cormorant = Cormorant_Garamond({
-  subsets:  ["latin"],
-  weight:   ["400", "500", "600"],
-  style:    ["normal", "italic"],
+// Fonts are kept inside the project (variable woff2 files, latin subset) instead of
+// next/font/google: on Vercel the build failed while downloading them from Google
+// ("Cannot read properties of null (reading '1')" in next/font).
+const cormorant = localFont({
+  src: [
+    { path: "./fonts/cormorant-garamond.woff2",        weight: "300 700", style: "normal" },
+    { path: "./fonts/cormorant-garamond-italic.woff2", weight: "300 700", style: "italic" },
+  ],
   variable: "--font-cormorant",
   display:  "swap",
 });
 
-const dmSans = DM_Sans({
-  subsets:  ["latin"],
-  weight:   ["300", "400", "500"],
+const dmSans = localFont({
+  src: [{ path: "./fonts/dm-sans.woff2", weight: "100 1000", style: "normal" }],
   variable: "--font-dm-sans",
   display:  "swap",
 });
