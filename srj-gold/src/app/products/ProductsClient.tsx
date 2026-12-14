@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, useRef, useCallback } from "react";
-import { ProductPhoto } from "@/components/ui/ProductPhoto";
+import { ProductPhoto, versioned } from "@/components/ui/ProductPhoto";
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/types";
@@ -73,7 +73,7 @@ function ProductShowcaseSlider({ products }: { products:Product[] }) {
           </div>
           {/* Image */}
           <div className="slider-img">
-            <Image src={p.imageUrl} alt={p.name} width={280} height={340} style={{ objectFit:"contain", maxHeight:340, filter:"drop-shadow(0 20px 40px rgba(0,0,0,0.55))", animation:"srjFloat 5s ease-in-out infinite" }} />
+            <Image src={versioned(p.imageUrl)} alt={p.name} width={280} height={340} style={{ objectFit:"contain", maxHeight:340, filter:"drop-shadow(0 20px 40px rgba(0,0,0,0.55))", animation:"srjFloat 5s ease-in-out infinite" }} />
           </div>
         </div>
         {/* Arrows */}

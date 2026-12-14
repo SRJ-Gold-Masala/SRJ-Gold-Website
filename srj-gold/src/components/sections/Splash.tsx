@@ -50,7 +50,7 @@ export function Splash() {
           animation:"srjPulse 2s ease-in-out 1.2s infinite",
         }}>
           <Image
-            src="/images/logo.jpeg"
+            src="/images/v2/logo.jpeg"
             alt="SRJ Gold"
             width={90} height={90}
             priority

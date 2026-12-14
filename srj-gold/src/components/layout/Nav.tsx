@@ -52,7 +52,7 @@ export function Nav() {
         {/* Logo */}
         <Link href="/" style={{ display:"flex", alignItems:"center", gap:10, textDecoration:"none" }}>
           <div style={{ width:36, height:36, borderRadius:"50%", border:`1.5px solid ${C.gold}`, overflow:"hidden", flexShrink:0 }}>
-            <Image src="/images/logo.jpeg" alt="SRJ" width={36} height={36} style={{ width:"100%", height:"100%", objectFit:"cover", objectPosition:"center" }} />
+            <Image src="/images/v2/logo.jpeg" alt="SRJ" width={36} height={36} style={{ width:"100%", height:"100%", objectFit:"cover", objectPosition:"center" }} />
           </div>
           <div>
             <div style={{ fontFamily:serif, fontSize:18, fontWeight:600, color:C.goldBr, letterSpacing:"0.04em", lineHeight:1 }}>SRJ Gold</div>

@@ -13,34 +13,47 @@ const Schema = z.object({
   productName: z.string().optional(),
 });
 
-export async function POST(req: NextRequest) {
+// Saving to the database and emailing are independent: the enquiry only
+// fails if neither works, so a database outage never loses a customer.
+async function saveEnquiry(data: z.infer<typeof Schema>) {
+  const base = { name:data.name, phone:data.phone, email:data.email, quantity:data.quantity, message:data.message };
   try {
-    const body = await req.json();
-    const data = Schema.parse(body);
+    await db.enquiry.create({ data: { ...base, productId: data.productId } });
+    return true;
+  } catch {
+    // e.g. the product id isn't in the database: keep the enquiry without the link
+    try {
+      await db.enquiry.create({ data: base });
+      return true;
+    } catch (err) {
+      console.error("[ENQUIRY] could not save to database:", (err as Error).message);
+      return false;
+    }
+  }
+}
 
-    await db.enquiry.create({
-      data: {
-        name:      data.name,
-        phone:     data.phone,
-        email:     data.email,
-        quantity:  data.quantity,
-        message:   data.message,
-        productId: data.productId,
-      },
-    });
+export async function POST(req: NextRequest) {
+  let data: z.infer<typeof Schema>;
+  try {
+    data = Schema.parse(await req.json());
+  } catch {
+    return NextResponse.json({ success:false, error:"Please check your name, phone and email." }, { status:400 });
+  }
 
-    await sendEnquiryEmail({
+  const [saved, emailed] = await Promise.all([
+    saveEnquiry(data),
+    sendEnquiryEmail({
       customerName:  data.name,
       customerEmail: data.email,
       customerPhone: data.phone,
       productName:   data.productName,
       quantity:      data.quantity,
       message:       data.message,
-    });
+    }).then(() => true, (err) => { console.error("[ENQUIRY] could not send email:", err?.message); return false; }),
+  ]);
 
-    return NextResponse.json({ success: true });
-  } catch (err: any) {
-    console.error("[ENQUIRY]", err);
-    return NextResponse.json({ success:false, error: err.message }, { status:400 });
+  if (!saved && !emailed) {
+    return NextResponse.json({ success:false, error:"Sorry, we couldn't send your enquiry. Please call or WhatsApp us." }, { status:503 });
   }
+  return NextResponse.json({ success: true });
 }

@@ -32,7 +32,7 @@ export default function SignInPage() {
       <div style={{ background:"#fff", borderRadius:12, border:`0.5px solid ${C.creamDk}`, padding:"32px 28px", width:"100%", maxWidth:340 }}>
         <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:24 }}>
           <div style={{ width:36, height:36, borderRadius:"50%", overflow:"hidden", flexShrink:0 }}>
-            <Image src="/images/logo.jpeg" alt="SRJ" width={36} height={36} style={{ width:"100%", height:"100%", objectFit:"cover", objectPosition:"center" }} />
+            <Image src="/images/v2/logo.jpeg" alt="SRJ" width={36} height={36} style={{ width:"100%", height:"100%", objectFit:"cover", objectPosition:"center" }} />
           </div>
           <span style={{ fontFamily:serif, fontSize:16, fontWeight:600, color:C.ink }}>SRJ Gold Spices</span>
         </div>

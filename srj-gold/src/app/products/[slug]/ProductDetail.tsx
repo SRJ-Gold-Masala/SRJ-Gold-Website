@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { ProductPhoto } from "@/components/ui/ProductPhoto";
+import { ProductPhoto, versioned } from "@/components/ui/ProductPhoto";
 import Link from "next/link";
 import type { Product } from "@/types";
 import { categoryLabel } from "@/lib/utils";
@@ -44,7 +44,7 @@ export function ProductDetail({ product: p }: { product:Product }) {
           "@type": "Product",
           name: p.name,
           image: [
-            `https://srjgoldmasala.in${p.imageUrl}`,
+            `https://srjgoldmasala.in${versioned(p.imageUrl)}`,
           ],
           description: p.description,
           brand: {

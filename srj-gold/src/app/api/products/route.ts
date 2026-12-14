@@ -1,10 +1,7 @@
-import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { NextResponse } from "next/server";
+import { getProducts } from "@/lib/products";
 
 export async function GET() {
-  const products = await db.product.findMany({
-    where:   { inStock: true },
-    orderBy: { sortOrder: "asc" },
-  });
+  const products = await getProducts();
   return NextResponse.json({ success:true, data: products });
 }

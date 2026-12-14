@@ -1,5 +1,12 @@
 import Image from "next/image";
 
+// The current product photos live under /images/v2/. New file paths make
+// every cache (browser, Next.js image optimiser, CDN) fetch the new pictures;
+// old paths (e.g. stored in the database) are mapped to them here.
+const CURRENT = new Set(["chilli", "turmeric", "coriander", "garam-masala"].map((n) => `/images/products/${n}.jpeg`));
+export const versioned = (src: string) =>
+  CURRENT.has(src) ? src.replace("/images/", "/images/v2/") : src;
+
 // Fills its (position:relative) parent with the product photo.
 // A blurred, enlarged copy of the photo covers the whole panel, so the
 // photo's own background (chillies, turmeric roots…) extends edge to edge.
@@ -20,6 +27,7 @@ export function ProductPhoto({
   sizes: string;
   priority?: boolean;
 }) {
+  src = versioned(src);
   return (
     <div style={{ position:"absolute", inset:0, overflow:"hidden", background:"#1A0F0A", containerType:"size" } as React.CSSProperties}>
       <Image

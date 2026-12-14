@@ -65,8 +65,8 @@ export default function RootLayout({
             "@type": "Organization",
             name: "SRJ Gold Spices",
             url: "https://srjgoldmasala.in",
-            logo: "https://srjgoldmasala.in/images/logo.jpeg",
-            image: "https://srjgoldmasala.in/images/logo.jpeg",
+            logo: "https://srjgoldmasala.in/images/v2/logo.jpeg",
+            image: "https://srjgoldmasala.in/images/v2/logo.jpeg",
             description:
             "Premium stone-ground, sun-dried spices from India's finest farms. Pure, unadulterated flavour since 1981.",
           
