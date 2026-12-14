@@ -231,7 +231,7 @@ export function AboutClient() {
             <div>
               <div style={{ fontFamily:sans, fontSize:10, fontWeight:500, letterSpacing:"0.14em", textTransform:"uppercase", color:C.gold, marginBottom:14 }}>Get in Touch</div>
               <h2 style={{ fontFamily:serif, fontSize:28, fontWeight:500, color:C.cream, margin:"0 0 28px" }}>We'd love to hear from you</h2>
-              {[{label:"Manufacturer",value:"United Trading Company"},{label:"Address",value:"Survey No 24/3, Vaddnala, Sagar — 577401, Shimoga District, Karnataka, India"},{label:"Phone",value:"+91 90082 72640"},{label:"Email",value:"srjgoldmasala@gmail.com"},{label:"Website",value:"www.srjgoldmasala.com"},{label:"FSSAI Lic No.",value:"21226145000083"}].map(({label,value})=>(
+              {[{label:"Manufacturer",value:"United Trading Company"},{label:"Address",value:"Survey No 24/3, Vaddnala, Sagar — 577401, Shimoga District, Karnataka, India"},{label:"Phone",value:"+91 90082 72640"},{label:"Email",value:"srjgoldmasala@gmail.com"},{label:"Website",value:"www.srjgoldmasala.in"},{label:"FSSAI Lic No.",value:"21226145000083"}].map(({label,value})=>(
                 <div key={label} style={{ marginBottom:14, paddingBottom:14, borderBottom:"1px solid rgba(201,152,26,0.12)" }}>
                   <div style={{ fontFamily:sans, fontSize:10, fontWeight:500, letterSpacing:"0.1em", textTransform:"uppercase", color:"rgba(201,152,26,0.6)", marginBottom:4 }}>{label}</div>
                   <div style={{ fontFamily:sans, fontSize:13, color:"rgba(247,242,232,0.75)" }}>{value}</div>

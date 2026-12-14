@@ -44,7 +44,7 @@ export function ProductDetail({ product: p }: { product:Product }) {
           "@type": "Product",
           name: p.name,
           image: [
-            `https://srjgoldmasala.com${p.imageUrl}`,
+            `https://srjgoldmasala.in${p.imageUrl}`,
           ],
           description: p.description,
           brand: {

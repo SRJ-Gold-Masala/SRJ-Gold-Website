@@ -27,7 +27,7 @@ export async function generateMetadata({
     };
   }
 
-  const imageUrl = `https://srjgoldmasala.com${p.imageUrl}`;
+  const imageUrl = `https://srjgoldmasala.in${p.imageUrl}`;
 
   return {
     title: `${p.name} | SRJ Gold Masala`,
@@ -36,7 +36,7 @@ export async function generateMetadata({
       `Buy premium ${p.name} from SRJ Gold Masala. Stone-ground Indian spices with authentic flavour.`,
 
     alternates: {
-      canonical: `https://srjgoldmasala.com/products/${p.slug}`,
+      canonical: `https://srjgoldmasala.in/products/${p.slug}`,
     },
 
     openGraph: {
@@ -44,7 +44,7 @@ export async function generateMetadata({
       description:
         p.description ||
         `Premium ${p.name} by SRJ Gold Masala`,
-      url: `https://srjgoldmasala.com/products/${p.slug}`,
+      url: `https://srjgoldmasala.in/products/${p.slug}`,
       images: [
         {
           url: imageUrl,

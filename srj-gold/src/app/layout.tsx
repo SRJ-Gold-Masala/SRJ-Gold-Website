@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     type:        "website",
     locale:      "en_IN",
-    url:         "https://srjgoldmasala.com",
+    url:         "https://srjgoldmasala.in",
     siteName:    "SRJ Gold Spices",
     title:       "SRJ Gold Spices — Taste Beyond the Limit",
     description: "Premium pure spices since 1981.",
@@ -64,9 +64,9 @@ export default function RootLayout({
             "@context": "https://schema.org",
             "@type": "Organization",
             name: "SRJ Gold Spices",
-            url: "https://srjgoldmasala.com",
-            logo: "https://srjgoldmasala.com/images/logo.jpeg",
-            image: "https://srjgoldmasala.com/images/logo.jpeg",
+            url: "https://srjgoldmasala.in",
+            logo: "https://srjgoldmasala.in/images/logo.jpeg",
+            image: "https://srjgoldmasala.in/images/logo.jpeg",
             description:
             "Premium stone-ground, sun-dried spices from India's finest farms. Pure, unadulterated flavour since 1981.",
           
