@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import Image from "next/image";
+import { ProductPhoto } from "@/components/ui/ProductPhoto";
 import Link from "next/link";
 import type { Product } from "@/types";
 import { categoryLabel } from "@/lib/utils";
@@ -33,6 +33,7 @@ export function ProductDetail({ product: p }: { product:Product }) {
     <>
       <style>{`
         .pd-grid { display:grid; grid-template-columns:1fr 1fr; gap:52px; padding:40px 52px; }
+        .pd-photo { width:100%; aspect-ratio:1 / 1; max-height:560px; align-self:start; }
         @media(max-width:768px){ .pd-grid{ grid-template-columns:1fr; gap:28px; padding:20px 20px; } }
       `}</style>
       <script
@@ -60,8 +61,8 @@ export function ProductDetail({ product: p }: { product:Product }) {
         </div>
         <div className="pd-grid">
           {/* Image */}
-          <div style={{ background:p.accentColor+"12", borderRadius:12, display:"flex", alignItems:"center", justifyContent:"center", minHeight:280, padding:20 }}>
-            <Image src={p.imageUrl} alt={`SRJ Gold ${p.name} - Premium Indian Spice | ${categoryLabel(p.category)}`} width={300} height={320} style={{ objectFit:"contain", maxHeight:320, width:"auto" }} />
+          <div className="pd-photo" style={{ position:"relative", borderRadius:12, overflow:"hidden" }}>
+            <ProductPhoto src={p.imageUrl} alt={`SRJ Gold ${p.name} - Premium Indian Spice | ${categoryLabel(p.category)}`} sizes="(max-width:768px) 100vw, 50vw" priority />
           </div>
           {/* Info + form */}
           <div>

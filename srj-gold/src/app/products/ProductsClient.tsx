@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef, useCallback } from "react";
+import { ProductPhoto } from "@/components/ui/ProductPhoto";
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/types";
@@ -96,8 +97,8 @@ function Card({ p, delay }: { p:Product; delay:number }) {
       <Link href={`/products/${p.slug}`} style={{ textDecoration:"none", display:"block", border:"0.5px solid #E8E0D0", borderRadius:10, overflow:"hidden", background:"#fff", opacity:inView?1:0, transform:inView?"none":"translateY(28px)", transition:`opacity 0.65s ease ${delay}ms, transform 0.65s ease ${delay}ms, box-shadow 0.25s` }}
         onMouseEnter={e=>{const el=e.currentTarget as HTMLElement;el.style.transform="translateY(-4px)";el.style.boxShadow="0 12px 32px rgba(74,19,32,0.12)";}}
         onMouseLeave={e=>{const el=e.currentTarget as HTMLElement;el.style.transform="none";el.style.boxShadow="none";}}>
-        <div style={{ height:190, background:p.accentColor+"12", display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden" }}>
-          <Image src={p.imageUrl} alt={p.name} width={150} height={150} style={{ objectFit:"contain", maxHeight:150, width:"auto" }} />
+        <div style={{ height:190, position:"relative" }}>
+          <ProductPhoto src={p.imageUrl} alt={p.name} sizes="(max-width:480px) 100vw, (max-width:768px) 50vw, 400px" />
         </div>
         <div style={{ padding:"14px 16px 16px" }}>
           <div style={{ fontFamily:sans, fontSize:9, fontWeight:500, letterSpacing:"0.1em", textTransform:"uppercase", color:C.muted, marginBottom:4 }}>{categoryLabel(p.category)}</div>
